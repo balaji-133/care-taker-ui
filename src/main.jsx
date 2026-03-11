@@ -8,7 +8,7 @@ import { BrowserRouter } from 'react-router-dom'
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ChakraProvider theme={theme}>
-      <BrowserRouter>
+      <BrowserRouter basename="/care-taker-ui">
         <App />
       </BrowserRouter>
     </ChakraProvider>
