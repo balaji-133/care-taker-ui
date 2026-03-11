@@ -79,9 +79,9 @@ const Home = () => {
               position="relative"
             >
               <Box position="relative" h={{ base: "350px", md: "500px" }} w="full">
-                {/* Circular Main Image - Replaced broken base64 with reliable URL */}
+                {/* Circular Main Image - Using user-provided image */}
                 <Image 
-                  src="https://images.unsplash.com/photo-1576762633366-20079e2cb37a?auto=format&fit=crop&q=80&w=800" 
+                  src="./assets/hero-main.png" 
                   alt="Care"
                   position="absolute"
                   top="5%"
