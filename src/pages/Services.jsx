@@ -80,7 +80,7 @@ const Services = () => {
   }, [searchTerm, specialtyFilter, salaryFilter]);
 
   return (
-    <Box py={{ base: 12, md: 20 }} bg="gray.50" minH="calc(100vh - 100px)">
+    <Box py={{ base: 6, md: 10 }} bg="gray.50" minH="calc(100vh - 100px)">
       <Container maxW="container.xl">
         <Box textAlign="center" mb={12}>
           <Heading as="h1" size={{ base: "xl", md: "2xl" }} color="brand.darkTeal" mb={4}>
@@ -142,7 +142,7 @@ const Services = () => {
             </Button>
           </Box>
         ) : (
-          <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={8}>
+          <SimpleGrid columns={{ base: 3 }} spacing={{ base: 2, md: 8 }}>
             {filteredCaretakers.map((caretaker, index) => (
               <MotionBox
                 key={caretaker.id}
@@ -163,7 +163,7 @@ const Services = () => {
                     <Image 
                       src={caretaker.image} 
                       alt={caretaker.name} 
-                      h="240px" 
+                      h={{ base: "100px", md: "240px" }} 
                       w="full"
                       objectFit="cover" 
                     />
@@ -183,11 +183,11 @@ const Services = () => {
                     </Badge>
                   </Box>
                   <CardBody>
-                    <Flex justify="space-between" align="center" mb={2}>
-                      <Heading size="md" color="brand.darkTeal">{caretaker.name}</Heading>
-                      <HStack spacing={1} color="brand.orange">
-                        <Icon as={Star} fill="currentColor" boxSize={4} />
-                        <Text fontWeight="bold" fontSize="sm">{caretaker.rating}</Text>
+                    <Flex justify="space-between" align="center" mb={{ base: 1, md: 2 }}>
+                      <Heading size={{ base: "xs", md: "md" }} color="brand.darkTeal" noOfLines={1}>{caretaker.name}</Heading>
+                      <HStack spacing={1} color="brand.orange" display={{ base: "none", sm: "flex" }}>
+                        <Icon as={Star} fill="currentColor" boxSize={3} />
+                        <Text fontWeight="bold" fontSize="xs">{caretaker.rating}</Text>
                       </HStack>
                     </Flex>
                     <Text color="gray.500" fontSize="sm" mb={4} noOfLines={2}>
@@ -197,7 +197,7 @@ const Services = () => {
                       <Flex align="center" gap={1}><MapPin size={14} /> {caretaker.location.split(',')[0]}</Flex>
                       <Flex align="center" gap={1}><Clock size={14} /> {caretaker.experience}</Flex>
                     </HStack>
-                    <Badge colorScheme="teal" variant="subtle" borderRadius="md" px={2} py={1}>
+                    <Badge colorScheme="teal" variant="subtle" borderRadius="md" px={{ base: 1, md: 2 }} py={{ base: 0, md: 1 }} fontSize={{ base: "xx-small", md: "xs" }}>
                       {caretaker.specialty}
                     </Badge>
                   </CardBody>
